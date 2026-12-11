@@ -1,109 +1,51 @@
-import { shaderMaterial } from '@react-three/drei'
-import type { ThreeElement } from '@react-three/fiber'
-import type { ShaderMaterial } from 'three'
-
-export const BreathingMaterial = shaderMaterial(
-	{ uTime: 0, uHovered: -1, uSelected: -1, uOpacity: 1 },
-	/* vertex */ `
-    uniform float uTime;
-    varying vec3 vColor;
-    varying vec3 vNormal;
-    varying vec3 vViewDir;
-    varying float vInstanceID;
-    void main() {
-      vec3 transformed = position;
-      float phase = float(gl_InstanceID) * 0.1;
-      float s = sin(uTime + phase);
-      float c = cos(s + phase);
-      float move = s * 0.01;
-      vec3 wobble = vec3(s, c, 0.0) * 0.01;
-      transformed += normal * move + wobble;
-
-      vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(transformed, 1.0);
-      gl_Position = projectionMatrix * mvPosition;
-
-      vColor = instanceColor;                     // instanceColor will be provided by the attribute
-      vNormal = normalize(normalMatrix * normal);
-      vViewDir = normalize(-mvPosition.xyz);
-      vInstanceID = float(gl_InstanceID);
-    }
-  `,
-	/* fragment */ `
-    uniform int uHovered;
-    uniform int uSelected;
-    uniform float uOpacity;
-    varying vec3 vColor;
-    varying float vInstanceID;
-    varying vec3 vNormal;
-    varying vec3 vViewDir;
-    void main() {
-      // ----- edge metric (0 in front-facing areas, >0 near silhouettes) -----
-      float edge = 1.0 - dot(normalize(vNormal), normalize(vViewDir));
-      // edgeThreshold & edgeSoftness control how narrow the edge band is
-      float edgeThreshold = 0.18;   // move this to adjust where the outline begins
-      float edgeSoftness = 0.03;    // smaller = crisper / thinner outline
-      float edgeMask = smoothstep(edgeThreshold, edgeThreshold + edgeSoftness, edge);
-    
-      // ----- base color (no heavy shading in the center) -----
-      vec3 baseColor = vColor;
-    
-      // ----- quantized cell shading (applied only at edges) -----
-      // compute simple lighting value (view-based lambert-like)
-      float lightDot = dot(normalize(vNormal), normalize(vViewDir)); // 1.0 = facing camera
-      // invert so edges are darker: (you can also use other light direction)
-      float facing = clamp(lightDot, 0.0, 1.0);
-    
-      // quantize into discrete levels (hardness of cell shading)
-      float levels = 2.0; // try 2 or 3 for stronger banding (lower = fewer levels)
-      float quant = floor(facing * levels) / levels;
-    
-      // mix quantized shading *only* at edgeMask (so interior keeps baseColor)
-      float edgeShadeMix = 1.0; // 1.0 means full quantized effect at edges
-      vec3 edgeShadedColor = mix(baseColor, baseColor * quant, edgeMask * edgeShadeMix);
-    
-      // ----- outline for hover/selected (thin and edge-only) -----
-      // robust float equality: produce 1.0 if ID matches (abs < 0.5)
-      float isSelected = 1.0 - step(0.5, abs(vInstanceID - float(uSelected)));
-      float isHovered  = 1.0 - step(0.5, abs(vInstanceID - float(uHovered)));
-    
-      // outline strengths
-      float hoverOutlineStrength = 0.35;   // subtle
-      float selectedOutlineStrength = 0.7; // stronger
-    
-      // Use edgeMask to localize outline to silhouette region, and scale by isSelected/isHovered.
-      float outlineFactor =
-        edgeMask * (isSelected * selectedOutlineStrength + isHovered * hoverOutlineStrength);
-    
-      // Outline color (white by default) — you can swap for an accent color
-      vec3 outlineColor = vec3(1.0);
-    
-      // blend outline lightly (mix keeps it thin)
-      vec3 withOutline = mix(edgeShadedColor, outlineColor, clamp(outlineFactor, 0.0, 1.0));
-    
-      // final: clamp to avoid overbright artifacts
-      gl_FragColor = vec4(clamp(withOutline, 0.0, 1.0), uOpacity);
-    }
-  `
-)
-
-declare module '@react-three/fiber' {
-	interface ThreeElements {
-		breathingMaterial: ThreeElement<
-			typeof BreathingMaterial & {
-				uTime: number
-				uHovered: number
-				uSelected: number
-				uOpacity: number
-			}
-		>
-	}
-}
-
-export interface BreathingMaterialUniforms extends ShaderMaterial {
-	uniforms: {
-		uTime: { value: number }
-		uHovered: { value: number }
-		uSelected: { value: number }
-		uOpacity: { value: number }
-	}
-}
+// One instanced draw. The back of a hollow, rotating sphere used to show
+// through the gaps. Cull past the camera tangent so each spot has one hue.
+export const beadVertex = /* glsl */ `
+  uniform float uTime;
+  uniform float uHovered;
+  varying vec3 vColor;
+  varying vec2 vDisc;
+  varying float vFacing;
+  varying float vHover;
+  void main() {
+    vec3 center = (modelViewMatrix * instanceMatrix * vec4(0.,0.,0.,1.)).xyz;
+    vec3 outward = normalize(mat3(modelViewMatrix) * instanceMatrix[3].xyz);
+    vFacing = dot(outward, normalize(-center));
+    float id = float(gl_InstanceID);
+    float phase = id * .75;
+    vHover = 1. - step(.1, abs(uHovered - id));
+    float breath = 1. + .047 * sin(uTime * 1.36 + phase);
+    float size = (breath + .38 * vHover) * mix(.57,1.,smoothstep(.0,.75,vFacing));
+    // Reconstruct a sphere normal per pixel on a camera-facing quad.
+    float r = length(modelViewMatrix[0].xyz) * instanceMatrix[0].x * size;
+    vec3 p = center + position * r;
+    if (vFacing < -.015) p = vec3(0.,0.,1.);
+    if (vHover > 0.) p.z += .04;
+    gl_Position = projectionMatrix * vec4(p, 1.);
+    vColor = instanceColor;
+    vDisc = position.xy;
+  }
+`
+export const beadFragment = /* glsl */ `
+  uniform float uOpacity;
+  varying vec3 vColor;
+  varying vec2 vDisc;
+  varying float vFacing;
+  varying float vHover;
+  void main() {
+    float rr = dot(vDisc,vDisc);
+    float aa = fwidth(rr);
+    if(rr > 1.)discard;
+    vec3 n = vec3(vDisc,sqrt(1.-rr));
+    float d = dot(n,normalize(vec3(-.43,.62,.66)));
+    float edge = pow(1. - max(0.,n.z),2.);
+    float shine = pow(max(dot(n,normalize(vec3(-.34,.43,.84))),0.),24.);
+    vec3 light = vColor * (.27 + .86 * smoothstep(-.65,.96,d));
+    light += vec3(.68,.7,.85) * shine * .35;
+    light += edge * (.06 + .28 * vColor);
+    light *= .42 + .58*smoothstep(0.,.75,vFacing);
+    light += vHover * (.12 + smoothstep(.1,.5,edge));
+    gl_FragColor = vec4(light, uOpacity * (1.-smoothstep(1.-aa,1.,rr)));
+    #include <colorspace_fragment>
+  }
+`

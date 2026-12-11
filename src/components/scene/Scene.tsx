@@ -1,19 +1,47 @@
-import { tunnel } from '@/lib/utils'
-import { Preload } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
+import { useCallback, useRef } from 'react'
+import type { Finish } from '../../lib/colors'
+import type { Feeling, Point } from '../../lib/session'
+import Experience from './Experience'
 
-export default function Scene({ ...props }) {
-	// Everything defined in here will persist between route changes, only children are swapped
+export type SceneProps = {
+	scene: 'sphere' | 'orb' | 'body'
+	finish: Finish
+	feeling: Feeling
+	feelings: Feeling[]
+	still: boolean
+	orient: { back: boolean } | null
+	reset: number
+	zoom: number
+	breathStart: number | null
+	reading: boolean
+	onColor: (color: string) => void
+	onSelect: (id: number) => void
+	onPlace: (point: Point, id?: number) => void
+	onHover: (color: string | null) => void
+	onFail: () => void
+}
+
+export default function Scene(props: SceneProps) {
+	const { onFail } = props
+	const element = useRef<HTMLCanvasElement>(null)
+	const bind = useCallback(
+		(canvas: HTMLCanvasElement | null) => {
+			element.current?.removeEventListener('webglcontextlost', onFail)
+			element.current = canvas
+			canvas?.addEventListener('webglcontextlost', onFail)
+		},
+		[onFail]
+	)
 	return (
 		<Canvas
-			{...props}
-			camera={{
-				fov: 70,
-				position: [4, 4, 4],
-			}}
+			ref={bind}
+			camera={{ position: [0, 0, 3.4], fov: 37, near: 0.1, far: 12 }}
+			dpr={[1, 1.75]}
+			gl={{ alpha: true, antialias: true }}
+			frameloop="demand"
 		>
-			<Preload all />
-			<tunnel.Out />
+			<Experience {...props} />
 		</Canvas>
 	)
 }

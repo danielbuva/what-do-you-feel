@@ -1,100 +1,31 @@
-minimal starter using create vite, react, typescript, tailwindcss, shadcn, and tanstack react router
+# What do you feel?
 
-# Getting Started
+A free, private 3D prototype for giving an experience a color, a shape, a place on the body and a name. Start with any one of them. Change your mind, add another feeling, or leave it unfinished.
 
-To run this application:
+## Try it locally
 
-```bash
-pnpm install
-pnpm start
+Use a current Node.js runtime with pnpm 11. This checkout was tested with Node 26 and pnpm 11.9.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-# Building For Production
+Open [localhost:3000](http://localhost:3000). Run `pnpm check`, `pnpm test` and `pnpm build` to verify changes. `pnpm serve` previews the static production build in `dist/`. No account, API keys, database, model or model download are needed.
 
-To build this application for production:
+- **Color**. Spin the sphere. Tap a bead, change palettes, or mix a color with the picker or a six-digit hex value.
+- **Shape**. Rotate a form and vary its size and texture. Draw accepts a continuous outline. Move its points and adjust how thick the resulting solid should be.
+- **Body**. Tap to place a shape. Drag it to move it. Turn the body to see depth from the side. A negative depth sinks the shape in and a positive depth lifts it away from its anchor. Intensity changes brightness and pulse. Tap another spot to add a feeling or use My feelings to switch between them.
+- **Name**. Use your own language. Tap or drag words toward the shape. Browse all names to search 144 words and glosses. Several words can fit.
+- **Explore**. Start with a story, consider a question, edit descriptions, reflect, or sit with the experience. No path has to be completed.
 
-```bash
-pnpm build
-```
+The app keeps a session in memory by default. Refreshing normally clears it. Settings can keep it across reloads in tab storage, which browsers can restore. Clear session removes the app's stored copy too. There is no sync or analytics. Copying a draft explicitly sends it to the system clipboard.
 
-## Styling
+Settings also offers reduced motion and an alternative to 3D. The palette, outline editor, 17 named body locations, depth controls, vocabulary and text tools work without WebGL.
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
+## Project notes
 
-## Adding Shadcn Components
-
-```bash
-pnpm ui <component name>
-```
-
-## Linting & Formatting
-
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
-
-
-```bash
-pnpm lint
-pnpm format
-pnpm check
-```
-
-## Routing
-This project uses [TanStack Router](https://tanstack.com/router). The initial setup is a file based router. Which means that the routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add another a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you use the `<Outlet />` component.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { Outlet, createRootRoute } from '@tanstack/react-router'
-import { TanStackRouterDevtools } from '@tanstack/react-router-devtools'
-
-import { Link } from "@tanstack/react-router";
-
-export const Route = createRootRoute({
-  component: () => (
-    <>
-      <header>
-        <nav>
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-        </nav>
-      </header>
-      <Outlet />
-      <TanStackRouterDevtools />
-    </>
-  ),
-})
-```
-
-The `<TanStackRouterDevtools />` component is not required so you can remove it if you don't want it in your layout.
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
+- [Audit, scope, architecture and roadmap](docs/restoration.md)
+- [Research and comparable products](docs/research.md)
+- [Local language comparison, failure cases and evaluation rubric](docs/inference.md)
+- [Asset provenance and licenses](docs/credits.md)

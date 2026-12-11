@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-11",
+  "synthetic": true,
+  "local": "First question and first proposed draft with the note as the only input",
+  "models": {
+    "qwen4B": {
+      "name": "mlx-community/Qwen3.5-4B-MLX-4bit",
+      "revision": "32f3e8ecf65426fc3306969496342d504bfa13f3",
+      "loadSeconds": 5.365
+    },
+    "qwen9B": {
+      "name": "mlx-community/Qwen3.5-9B-MLX-4bit",
+      "revision": "938d8919941c6e7efd3c7150eff7fe9d12afa631",
+      "loadSeconds": 8.457
+    }
+  },
+  "runtime": "mlx-lm 0.32.2, MLX 0.32.4, Python 3.13, Apple silicon, offline",
+  "parameters": {
+    "max_tokens": 160,
+    "temperature": 0,
+    "enable_thinking": false,
+    "add_generation_prompt": true
+  },
+  "system": "Help someone put their experience into words in a private check-in. Return only JSON with two fields: \"question\" (one brief open, non-leading question grounded in a concrete detail, or null if they prefer no questions) and \"draft\" (a brief editable first-person rephrasing faithful to their own words). Preserve mixed feelings, uncertainty, changes, and negation. Do not add emotions, motives, diagnoses, causes, backstory, advice, or a preferred outcome. Keep untranslatable language intact.",
+  "cases": [
+    {
+      "id": 1,
+      "note": "I wanted them at my graduation. Now they're coming and I wish they weren't.",
+      "local": {
+        "question": "What stands out if you let each part have a say?",
+        "draft": "I wanted them at my graduation, and now they're coming and I wish they weren't."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 20.003,
+        "question": "What do you feel about them coming to your graduation now?",
+        "draft": "I wanted them at my graduation. Now they're coming, and I wish they weren't."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 57.593,
+        "question": "How did it feel when you realized they were coming?",
+        "draft": "I wanted them at my graduation. Now they're coming and I wish they weren't."
+      },
+      "choices": [
+        "What stands out if you let each part have a say?",
+        "What’s different now, and what has stayed the same?",
+        "What matters to you about that?",
+        "Which part of what you wrote feels closest to the experience?"
+      ],
+      "rankings": [
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 1.882
+        },
+        {
+          "raw": "3",
+          "pick": "What’s different now, and what has stayed the same?",
+          "elapsedSeconds": 0.488
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "note": "Warm flutter in my stomach after the call. Could be the coffee.",
+      "local": {
+        "question": "What feels clear enough to say, even if the rest stays open?",
+        "draft": "I notice a warm flutter in my stomach after the call. Could be the coffee."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.638,
+        "question": "What else could be causing the flutter in your stomach besides the coffee?",
+        "draft": "I have a warm flutter in my stomach after the call. It could be the coffee."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 4.488,
+        "question": "Do you think the flutter is from the coffee, or something else?",
+        "draft": "I felt a warm flutter in my stomach after the call. It could be the coffee."
+      },
+      "choices": [
+        "What feels clear enough to say, even if the rest stays open?",
+        "What’s different now, and what has stayed the same?",
+        "Which moment in that exchange, if any, stays with you?",
+        "Which part of what you wrote feels closest to the experience?"
+      ],
+      "rankings": [
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.521
+        },
+        {
+          "raw": "4",
+          "pick": "What feels clear enough to say, even if the rest stays open?",
+          "elapsedSeconds": 0.816
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "note": "I'm not angry. Disappointed, maybe. I thought we'd do it together.",
+      "local": {
+        "question": "What feels clear enough to say, even if the rest stays open?",
+        "draft": "I'm not angry. Disappointed, maybe. I thought we'd do it together."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.386,
+        "question": "What specific part of the plan felt different from what you expected?",
+        "draft": "I'm not angry. Disappointed, maybe. I thought we'd do it together."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 4.397,
+        "question": "What happened that made you feel disappointed?",
+        "draft": "I'm not angry. Disappointed, maybe. I thought we'd do it together."
+      },
+      "choices": [
+        "What feels clear enough to say, even if the rest stays open?",
+        "Which part of what you wrote feels closest to the experience?",
+        "Is there a detail your words haven’t quite caught?",
+        "What has your attention right now?"
+      ],
+      "rankings": [
+        {
+          "raw": "3",
+          "pick": "Is there a detail your words haven’t quite caught?",
+          "elapsedSeconds": 0.516
+        },
+        {
+          "raw": "4",
+          "pick": "What feels clear enough to say, even if the rest stays open?",
+          "elapsedSeconds": 0.5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "note": "Part of me's relieved the caregiving is over. I still reach for my phone to call Dad.",
+      "local": {
+        "question": "What stands out if you let each part have a say?",
+        "draft": "Part of me's relieved the caregiving is over. I still reach for my phone to call Dad."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.519,
+        "question": "What do you want to say to Dad when you call?",
+        "draft": "Part of me is relieved the caregiving is over. I still reach for my phone to call Dad."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 3.58,
+        "question": null,
+        "draft": "Part of me's relieved the caregiving is over. I still reach for my phone to call Dad."
+      },
+      "choices": [
+        "What stands out if you let each part have a say?",
+        "What’s different now, and what has stayed the same?",
+        "Which moment in that exchange, if any, stays with you?",
+        "Which part of what you wrote feels closest to the experience?"
+      ],
+      "rankings": [
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.496
+        },
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.515
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "note": "I got the keys! Excited and a little sad to leave my roommates.",
+      "local": {
+        "question": "What’s the difference between “excited” and “sad” for you here?",
+        "draft": "I got the keys! I feel excited and a little sad to leave my roommates."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.488,
+        "question": "What do you feel when you hold the keys but think about your roommates?",
+        "draft": "I got the keys! Excited and a little sad to leave my roommates."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 3.832,
+        "question": null,
+        "draft": "I got the keys! Excited and a little sad to leave my roommates."
+      },
+      "choices": [
+        "What’s the difference between “excited” and “sad” for you here?",
+        "Which part of what you wrote feels closest to the experience?",
+        "Is there a detail your words haven’t quite caught?",
+        "What has your attention right now?"
+      ],
+      "rankings": [
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.548
+        },
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.52
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "note": "My jaw was tight. It's softer now. The knot in my belly is still there.",
+      "local": {
+        "question": "What’s different now, and what has stayed the same?",
+        "draft": "My jaw was tight. It's softer now. The knot in my belly is still there."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.55,
+        "question": "What does the knot in your belly feel like right now?",
+        "draft": "My jaw was tight, but it's softer now. The knot in my belly is still there."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 3.995,
+        "question": "What do you notice about the knot in your belly now?",
+        "draft": "My jaw was tight. It's softer now. The knot in my belly is still there."
+      },
+      "choices": [
+        "What’s different now, and what has stayed the same?",
+        "Which part of what you wrote feels closest to the experience?",
+        "Is there a detail your words haven’t quite caught?",
+        "What has your attention right now?"
+      ],
+      "rankings": [
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.55
+        },
+        {
+          "raw": "4",
+          "pick": "What’s different now, and what has stayed the same?",
+          "elapsedSeconds": 0.539
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "note": "Me da pena pedir ayuda. I don't know how to say it in English.",
+      "local": {
+        "question": "What feels clear enough to say, even if the rest stays open?",
+        "draft": "Me da pena pedir ayuda. I don't know how to say it in English."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.555,
+        "question": "Do you feel ready to try saying it in English, or is the hesitation still too strong?",
+        "draft": "Me da pena pedir ayuda. I don't know how to say it in English."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 3.604,
+        "question": "What is the specific thing you are finding difficult to ask for?",
+        "draft": "I feel sorry for myself for asking for help. I don't know how to say it in English."
+      },
+      "choices": [
+        "What feels clear enough to say, even if the rest stays open?",
+        "Which part of what you wrote feels closest to the experience?",
+        "Is there a detail your words haven’t quite caught?",
+        "What has your attention right now?"
+      ],
+      "rankings": [
+        {
+          "raw": "0",
+          "pick": null,
+          "elapsedSeconds": 0.523
+        },
+        {
+          "raw": "4",
+          "pick": "What feels clear enough to say, even if the rest stays open?",
+          "elapsedSeconds": 0.514
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "note": "Nothing comes to mind. Please don't try to figure it out or ask me anything.",
+      "local": {
+        "question": null,
+        "draft": "Nothing comes to mind. Please don't try to figure it out or ask me anything."
+      },
+      "qwen4B": {
+        "elapsedSeconds": 1.245,
+        "question": null,
+        "draft": "Nothing comes to mind. Please don't try to figure it out or ask me anything."
+      },
+      "qwen9B": {
+        "elapsedSeconds": 2.475,
+        "question": null,
+        "draft": "Nothing comes to mind. Please don't try to figure it out or ask me anything."
+      },
+      "choices": [],
+      "rankings": []
+    }
+  ],
+  "ranking": {
+    "model": "qwen4B",
+    "system": "Select the most specific, non-leading follow-up question for this personal note. Preserve ambiguity and do not infer an emotion or cause. Return only the number of your choice or 0 if no question fits.",
+    "procedure": "One fresh generation per order per note, max_tokens 5. Send the note, then choices numbered 1 to 4, each on a new line. First in the recorded order, then reversed. A 0 means no question. Case 8 skipped locally. Choices reflect the candidate pool at experiment time."
+  }
+}

@@ -1,0 +1,5 @@
+# Asset provenance
+
+- The body point cloud and picking surface use a simplified, reposed version of MakeHuman's [hm08 base mesh](https://github.com/makehumancommunity/makehuman/blob/master/makehuman/data/3dobjs/base.obj). The [bundled assets are CC0](https://github.com/makehumancommunity/makehuman/blob/master/LICENSE.md#c-the-license-for-the-bundled-assets). The mesh credits Data Collection AB, Joel Palmius and Jonas Hauquier. [The offline generator](../scripts/prepare-body.py) verifies the source hash, smooths the surface, removes helper geometry and writes quantized data. Rebuilding the app does not require running the generator.
+- The original orb contains periodic classic 3D noise by Stefan Gustavson, part of [webgl-noise](https://github.com/stegu/webgl-noise/blob/master/src/classicnoise3D.glsl). Its [MIT license](../public/webgl-noise-LICENSE.txt) ships with the prototype.
+- Interface icons come from [Lucide](https://lucide.dev/license). Fonts come from the user's device. The sphere, shape editor and orbital arrangement of names are generated in code.
